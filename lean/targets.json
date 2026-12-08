@@ -24,6 +24,30 @@
           "value": "该猜想确定了该级数的阶乘归一化系数从某一项起模 $3$ 的全部余数。由于初始项 $a(2)=1$，$n=3$ 是可能成立的最早起点。"
         }
       },
+      "review": {
+        "boundary_cases": "OEIS OFFSET starts the sequence at zero. EXAMPLE gives a(2)=1, establishing that the cutoff cannot be lowered to two.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists and each normalized solution has an integer EGF coefficient sequence divisible by three at each n>=3.",
+          "correspondence": "The original publication and both frozen statements preserve the source equation, coefficient normalization and inclusive cutoff. The exact production Target.lean expresses the same equation and integrality.",
+          "definitions": "The sequence is formed by n! times the ordinary coefficient of degree n of a rational formal power series.",
+          "hypotheses": "A(0)=1 and A'(x)=A(x(A'(x))^4). The argument of the formal composition has constant coefficient zero.",
+          "reviewer": "site-review-vmHCZ9ztKUC498c3T0UxB3HEs9HBM5RlCiTXme_CKY8",
+          "scope": "The first conjecture covers the modulo-three tail. Revision 7 separately states the all-index congruence to one modulo eight.",
+          "source_statement": "OEIS A232694 revision 7, first conjecture in COMMENTS, a(n) == 0 (mod 3) for n>=3. The OEIS history credits Paul D. Hanna with adding the statement in revision 2."
+        },
+        "dependencies": "The target uses Mathlib factorials and formal power series. The exact proof uses the fixed TrureTuring contraction theorem for existence and HannaA232694Congruences.result for integrality and the modulo-three conclusion.",
+        "domains": "Rational formal power series, natural indices starting at zero, and signed integer EGF coefficients.",
+        "evidence": {
+          "audit_sha256": "07acfa3b3aa18a4a4ada5dd5df7127c022cb298316377a3337c8ca09b3007082",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4117ac6be12aadc788fb4edf3210a7128b75e2bf09d2fcd7dc7c8154424d5a80"
+        },
+        "nonvacuity": "The proof uses the fixed point of the integration map with constant term one. Every normalized solution is fixed by this map by comparing derivative coefficients and dividing by n+1.",
+        "preparer": "site-publication-e2a3852869763b426b709159ae21abbf529ce2f3",
+        "reviewer": "site-review-vmHCZ9ztKUC498c3T0UxB3HEs9HBM5RlCiTXme_CKY8",
+        "source_sha256": "b704b397aad88803035c1774a386c1fbe9716f134a2557e89581d8a35730faa9",
+        "target_digest": "17bfb1b923bb745b08eb52fe1112ba53d1260db33f7e89e9a844cabd1f10bcde"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "e2a3852869763b426b709159ae21abbf529ce2f3",
         "sha256": "b704b397aad88803035c1774a386c1fbe9716f134a2557e89581d8a35730faa9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17bfb1b923bb745b08eb52fe1112ba53d1260db33f7e89e9a844cabd1f10bcde"
     }
   }
