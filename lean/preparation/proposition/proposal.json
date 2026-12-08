@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that a rational formal power series $A(x)\\in\\mathbb{Q}[[x]]$ exists with $A(0)=1$ and\n$$\nA'(x)=A\\bigl(x(A'(x))^4\\bigr).\n$$",
+      "id": "normalized-series",
+      "lean_fragment": "constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A =\n      A.subst (X * (PowerSeries.derivative (R := ℚ) A) ^ 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)=n!\\,[x^n]A(x)$ is an integer for every $n\\geq 0$",
+      "id": "integer-egf-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)\\equiv 0\\pmod{3}$ for every $n\\geq 3$.",
+      "id": "divisible-by-three-from-three",
+      "lean_fragment": "(∀ n : ℕ, 3 ≤ n → (3 : ℤ) ∣ a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2a3852869763b426b709159ae21abbf529ce2f3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses existence of the normalized formal series over the rationals and states integrality at every index and divisibility by three from index three for every solution.",
+      "credit": "Paul D. Hanna introduced the conjecture in OEIS A232694 revision 2 on November 27, 2013. The original statement is preserved in revision 7 of December 3, 2013. TrureTuring proved the congruence in HannaA232694Congruences.result.",
+      "motivation": "Hanna asks when the factorial-normalized coefficients of A232694 become divisible by three. The example gives a(2)=1, so the cutoff at three is sharp.",
+      "statement": "Show that a rational formal power series $A(x)\\in\\mathbb{Q}[[x]]$ exists with $A(0)=1$ and\n$$\nA'(x)=A\\bigl(x(A'(x))^4\\bigr).\n$$\n\nFor every such series, show that $a(n)=n!\\,[x^n]A(x)$ is an integer for every $n\\geq 0$ and that $a(n)\\equiv 0\\pmod{3}$ for every $n\\geq 3$.",
+      "title": "Hanna’s divisibility-by-3 conjecture for OEIS A232694"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求正规化的有理形式幂级数存在，并对每个这样的解要求所有指数生成系数为整数，且下标自 3 起均为 3 的倍数。",
+      "credit": "Paul D. Hanna 于 2013 年 11 月 27 日在 OEIS A232694 第 2 版提出此猜想，2013 年 12 月 3 日的第 7 版保留原句。TrureTuring 的 HannaA232694Congruences.result 证明了该同余。",
+      "motivation": "Hanna 的猜想确定了 A232694 指数生成系数从第三项下标起的模 3 余数。原例给出 a(2)=1，所以下标 3 是最早的起点。",
+      "statement": "证明存在有理系数形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$，满足 $A(0)=1$ 以及\n$$\nA'(x)=A\\bigl(x(A'(x))^4\\bigr).\n$$\n\n对每个这样的级数，证明 $a(n)=n!\\,[x^n]A(x)$ 对所有 $n\\geq 0$ 都是整数，且对所有 $n\\geq 3$ 均有 $a(n)\\equiv 0\\pmod{3}$。",
+      "title": "Hanna 关于 OEIS A232694 的模 3 整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092913-2458-hanna-a232694-mod-three",
+  "review_scope": {
+    "boundary_cases": "OEIS OFFSET starts the sequence at zero. EXAMPLE gives a(2)=1, establishing that the cutoff cannot be lowered to two.",
+    "correspondence": {
+      "conclusion": "A normalized solution exists and each normalized solution has an integer EGF coefficient sequence divisible by three at each n>=3.",
+      "correspondence": "The original publication and both frozen statements preserve the source equation, coefficient normalization and inclusive cutoff. The exact production Target.lean expresses the same equation and integrality.",
+      "definitions": "The sequence is formed by n! times the ordinary coefficient of degree n of a rational formal power series.",
+      "hypotheses": "A(0)=1 and A'(x)=A(x(A'(x))^4). The argument of the formal composition has constant coefficient zero.",
+      "reviewer": "site-review-vmHCZ9ztKUC498c3T0UxB3HEs9HBM5RlCiTXme_CKY8",
+      "scope": "The first conjecture covers the modulo-three tail. Revision 7 separately states the all-index congruence to one modulo eight.",
+      "source_statement": "OEIS A232694 revision 7, first conjecture in COMMENTS, a(n) == 0 (mod 3) for n>=3. The OEIS history credits Paul D. Hanna with adding the statement in revision 2."
+    },
+    "dependencies": "The target uses Mathlib factorials and formal power series. The exact proof uses the fixed TrureTuring contraction theorem for existence and HannaA232694Congruences.result for integrality and the modulo-three conclusion.",
+    "domains": "Rational formal power series, natural indices starting at zero, and signed integer EGF coefficients.",
+    "nonvacuity": "The proof uses the fixed point of the integration map with constant term one. Every normalized solution is fixed by this map by comparing derivative coefficients and dividing by n+1.",
+    "preparer": "site-publication-e2a3852869763b426b709159ae21abbf529ce2f3",
+    "reviewer": "site-review-vmHCZ9ztKUC498c3T0UxB3HEs9HBM5RlCiTXme_CKY8",
+    "source_sha256": "b704b397aad88803035c1774a386c1fbe9716f134a2557e89581d8a35730faa9",
+    "target_digest": "17bfb1b923bb745b08eb52fe1112ba53d1260db33f7e89e9a844cabd1f10bcde"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A232694, revision 7 (3 December 2013), first conjecture in COMMENTS (%C), “a(n) == 0 (mod 3) for n>=3.” The exponential generating equation and its normalization appear in NAME (%N), with initial terms in EXAMPLE (%e) and indexing in OFFSET (%O).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the divisibility conjecture in OEIS A232694. TrureTuring proved it for all normalized rational formal solutions, with integrality at every index, in the first divisibility conclusion of D5.S1.Recurrence.Residue.HannaA232694Congruences.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "e2a3852869763b426b709159ae21abbf529ce2f3",
+    "sha256": "b704b397aad88803035c1774a386c1fbe9716f134a2557e89581d8a35730faa9"
+  },
+  "source_digest": "b704b397aad88803035c1774a386c1fbe9716f134a2557e89581d8a35730faa9",
+  "sources": {
+    "README.md": {
+      "sha256": "b704b397aad88803035c1774a386c1fbe9716f134a2557e89581d8a35730faa9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.Data.Nat.Factorial.Basic\n\nopen PowerSeries\n\n/-- The normalized rational formal series equation in OEIS A232694. -/\ndef HannaA232694ModThree.IsSolution (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    PowerSeries.derivative (R := ℚ) A =\n      A.subst (X * (PowerSeries.derivative (R := ℚ) A) ^ 4)\n\n/-- A normalized series exists, and its integer EGF coefficients are divisible by 3 from index 3. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, HannaA232694ModThree.IsSolution A) ∧\n    ∀ A : PowerSeries ℚ, HannaA232694ModThree.IsSolution A →\n      ∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ)) ∧\n        (∀ n : ℕ, 3 ≤ n → (3 : ℤ) ∣ a n)\n",
+    "state": "preparing",
+    "target_digest": "17bfb1b923bb745b08eb52fe1112ba53d1260db33f7e89e9a844cabd1f10bcde"
+  },
+  "target_id": "proposition"
+}

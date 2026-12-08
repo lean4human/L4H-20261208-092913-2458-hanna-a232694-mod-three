@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factor X forces zero constant coefficient in the inner series, so formal substitution is defined.",
+      "clause": "normalized-series",
+      "conclusion": "There exists a series satisfying the displayed equation.",
+      "definitions": "Formal differentiation and substitution encode the EGF equation in OEIS NAME.",
+      "dependencies": "Mathlib power series and TrureTuring PowerSeriesNormalizedContraction.exists_unique_fixed.",
+      "hypotheses": "The power series has rational coefficients and constant coefficient one.",
+      "nonvacuity": "Integration with constant term one raises coefficient agreement by one and yields a normalized series by the pinned fixed-point theorem.",
+      "quantifiers": "The target supplies a rational formal solution and asks for the congruence for every solution of the normalized equation.",
+      "scope_and_credit": "The normalization and fourth derivative power occur in the NAME field of Paul D. Hanna's OEIS A232694 revision 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS offset is zero, and the EXAMPLE gives a(0)=a(1)=a(2)=1.",
+      "clause": "integer-egf-coefficients",
+      "conclusion": "The EGF coefficients are integers at every natural index.",
+      "definitions": "The nth EGF coefficient is n factorial times the ordinary coefficient. The equality is in the rationals after casting the integer.",
+      "dependencies": "The multiplication in the target is definitionally the same as the pinned upstream eCoeff.",
+      "hypotheses": "The power series satisfies the normalized formal equation.",
+      "nonvacuity": "A normalized series exists. The integer cast into the rationals fixes the witness at each index.",
+      "quantifiers": "A single sequence of integers represents all indices for each normalized solution.",
+      "scope_and_credit": "Hanna's NAME, OFFSET and EXAMPLE specify integer exponential coefficients of the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff includes n=3. Hanna's EXAMPLE has a(2)=1 and a(3)=9.",
+      "clause": "divisible-by-three-from-three",
+      "conclusion": "Three divides a(n) for every n at least three.",
+      "definitions": "Integer divisibility by three encodes residue zero.",
+      "dependencies": "The first divisibility conclusion of HannaA232694Congruences.result at TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The same integer sequence represents the coefficients of the normalized solution.",
+      "nonvacuity": "The existence conjunct provides a solution and the upstream theorem supplies its integer coefficient sequence.",
+      "quantifiers": "Every integer EGF coefficient at a natural index n with n at least three is included.",
+      "scope_and_credit": "Paul D. Hanna introduced the congruence in OEIS revision 2 on November 27, 2013. It is the first assertion under CONJECTURES in revision 7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4117ac6be12aadc788fb4edf3210a7128b75e2bf09d2fcd7dc7c8154424d5a80",
+  "repository": "lean4human/L4H-20261208-092913-2458-hanna-a232694-mod-three",
+  "reviewer_operation": "site-review-vmHCZ9ztKUC498c3T0UxB3HEs9HBM5RlCiTXme_CKY8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In OEIS A232694 revision 7 the first COMMENTS conjecture fixes modulus three and inclusive lower index three. NAME fixes the fourth-power derivative-substitution equation and constant coefficient one. OFFSET and EXAMPLE fix zero-based indices and factorial normalization. Revision history records Paul D. Hanna as the author of the first appearance in revision 2. Frozen English and accepted Chinese text agree with the original publication request. The published Target.lean requires existence of a normalized solution and makes integrality and the congruence uniform over all such solutions. The pinned contraction supplies existence, and comparing derivative coefficients makes every normalized solution a fixed point of the same map, so the series is unique. The separate modulo-eight assertion has its own topic.",
+  "source_digest": "b704b397aad88803035c1774a386c1fbe9716f134a2557e89581d8a35730faa9",
+  "target_id": "proposition"
+}
