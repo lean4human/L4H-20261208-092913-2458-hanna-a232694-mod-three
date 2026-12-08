@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092913-2458-hanna-a232694-mod-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that a rational formal power series $A(x)\\in\\mathbb{Q}[[x]]$ exists with $A(0)=1$ and\n$$\nA'(x)=A\\bigl(x(A'(x))^4\\bigr).\n$$\n\nFor every such series, show that $a(n)=n!\\,[x^n]A(x)$ is an integer for every $n\\geq 0$ and that $a(n)\\equiv 0\\pmod{3}$ for every $n\\geq 3$.",
+          "title": "Hanna’s divisibility-by-3 conjecture for OEIS A232694",
+          "value": "The conjecture gives the full tail modulo $3$ of the factorial-normalized coefficients of the series. The initial value $a(2)=1$ makes $n=3$ the earliest possible cutoff."
+        },
+        "zh": {
+          "statement": "证明存在有理系数形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$，满足 $A(0)=1$ 以及\n$$\nA'(x)=A\\bigl(x(A'(x))^4\\bigr).\n$$\n\n对每个这样的级数，证明 $a(n)=n!\\,[x^n]A(x)$ 对所有 $n\\geq 0$ 都是整数，且对所有 $n\\geq 3$ 均有 $a(n)\\equiv 0\\pmod{3}$。",
+          "title": "Hanna 关于 OEIS A232694 的模 3 整除猜想",
+          "value": "该猜想确定了该级数的阶乘归一化系数从某一项起模 $3$ 的全部余数。由于初始项 $a(2)=1$，$n=3$ 是可能成立的最早起点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A232694, revision 7 (3 December 2013), first conjecture in COMMENTS (%C), “a(n) == 0 (mod 3) for n>=3.” The exponential generating equation and its normalization appear in NAME (%N), with initial terms in EXAMPLE (%e) and indexing in OFFSET (%O).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the divisibility conjecture in OEIS A232694. TrureTuring proved it for all normalized rational formal solutions, with integrality at every index, in the first divisibility conclusion of D5.S1.Recurrence.Residue.HannaA232694Congruences.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "e2a3852869763b426b709159ae21abbf529ce2f3",
+        "sha256": "b704b397aad88803035c1774a386c1fbe9716f134a2557e89581d8a35730faa9"
+      },
+      "state": "preparing",
+      "target_digest": "17bfb1b923bb745b08eb52fe1112ba53d1260db33f7e89e9a844cabd1f10bcde"
+    }
+  }
 }
